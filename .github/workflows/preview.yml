@@ -55,5 +55,6 @@ jobs:
         with:
           name: preview-${{ github.event.pull_request.number }}
           path: .preview
+          include-hidden-files: true
           retention-days: 3
           if-no-files-found: error

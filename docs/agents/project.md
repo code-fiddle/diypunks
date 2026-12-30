@@ -18,3 +18,6 @@ it.
     parts go into `parts/new.ts`, one character per pixel.
   - The pin worker takes a recipe and draws the image itself. It never accepts an image.
   - The model picks names from fixed lists (`suggest.ts`), so a new part is offered to it at once.
+- Known drift from the template: `.github/workflows/preview.yml` sets `include-hidden-files: true`,
+  because hull 0.34.0 packs into `.preview` and `upload-artifact` skips hidden folders. Drop it once
+  hull does the same.
