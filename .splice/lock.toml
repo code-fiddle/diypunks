@@ -1,0 +1,81 @@
+format = 1
+splice = "0.32.0"
+
+[template]
+source = "gh:keelstackhq/keelstack//hull/template"
+version = "0.34.0"
+commit = "3723a103ce36901d8ffc26ef0cc12f271e22f5f5"
+
+[vars]
+scope = "diypunks"
+
+[[pieces]]
+id = "base"
+name = "base"
+vars = {}
+
+[[pieces]]
+id = "preact-app"
+name = "web"
+vars = { name = "web" }
+
+[[pieces]]
+id = "hono-worker"
+name = "api"
+vars = { name = "api" }
+
+[files]
+".claude/agents/ci-fixer.md" = { class = "owned", sha256 = "86d67782737a1ef96070c0c968710261a12bd4f1ed3ae5cf948f84d736ec2452" }
+".claude/agents/explore.md" = { class = "owned", sha256 = "b7294f5f7e87b694e28a93036e9c2aac639808f015f5a08b31ef2c7c1289d2dd" }
+".claude/agents/implementer.md" = { class = "owned", sha256 = "d51c6a188235b26a6d336dd4b9939d90fdf0acd090c44011a06e688ae741328d" }
+".claude/agents/reviewer.md" = { class = "owned", sha256 = "b070770e82c304bed709b91fa786e7576fec0df6de0813a569792caee129ff96" }
+".claude/hooks/guard-legacy.mjs" = { class = "owned", sha256 = "0b768dd58c9321f411c4b75dc9377b597c63df0a90439129d51ecc754f9643eb" }
+".claude/hooks/guard.mjs" = { class = "owned", sha256 = "6b37bad281e3ca53c63ca2748a4536ceef57eff65200eebfba6af9def74b5039" }
+".claude/hooks/session-start.sh" = { class = "owned", sha256 = "3b655143df34bab332e0540f030b5a531beec5e096bd650b164a7a6628768d29" }
+".claude/hooks/stop-checks.sh" = { class = "owned", sha256 = "7a60f9c7bbd5e756b2bdb01ea8010740e880deadf1016a283a3136b8a548e890" }
+".claude/loop.md" = { class = "owned", sha256 = "e398c1ea68768b7bc99b24c59827c30c76994ae0a805097b18617b3814f8a548" }
+".claude/settings.json" = { class = "owned", sha256 = "b02d35ea0d1cd3843d09fe935b6c854d86a6284dabd5273492493c6a7fa960cb" }
+".claude/skills/add-piece/SKILL.md" = { class = "owned", sha256 = "c67c8137ad16296889c17d3ed5fb28f0e63b197a63b103293f5fa70ee58d66cc" }
+".claude/skills/ready/SKILL.md" = { class = "owned", sha256 = "ad5f996837dae38692c421940cc318035dad66777755b45e8c2581342fc0e0f7" }
+".claude/skills/verify/SKILL.md" = { class = "owned", sha256 = "5f2659e1f5e2aa41a6508586100252ea66124e25f34cc8bf45ffc680e9c5754e" }
+".claude/statusline.sh" = { class = "owned", sha256 = "64a11fef7527d0fda66333a97403382cac278ca4013a2b597729820f400747e9" }
+".gitattributes" = { class = "owned", sha256 = "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c" }
+".github/scripts/affected.mjs" = { class = "owned", sha256 = "045814e9453b9868d9447f03c74b18da1ccd55c25fec2c4732968b46c1ccd3c3" }
+".github/scripts/preview.mjs" = { class = "owned", sha256 = "fb08f614069cce2523e32af04aba4701382aff1629e9545051038c4a676b7db4" }
+".github/scripts/release-plan.mjs" = { class = "owned", sha256 = "f8bf941fbf8401e3a91d7df1985e111b577cdbdeac7560eb46016e500c3e5e57" }
+".github/scripts/workflows.mjs" = { class = "owned", sha256 = "3f032c5f4c018a39ba69b0ca193578187a44e59a1ee6828019ae1643b8a6c4d4" }
+".github/workflows/ci.yml" = { class = "owned", sha256 = "0c07ca4e6ab96097aa82f21e1ef4c86cc496425204310773eff0f6ca6059e44a" }
+".github/workflows/preview-deploy.yml" = { class = "owned", sha256 = "07faf93e8f66cdacd49919575744b578aad8be2f48f98b89fb8518c5b4cb5581" }
+".github/workflows/preview.yml" = { class = "owned", sha256 = "abaf5701ecaa6f8aa5d7dd2c2c3a4a1b5ceadf98e6ccbf8b49cc8a7e25e31cf0" }
+".github/workflows/release.yml" = { class = "owned", sha256 = "4e650bca816981d9d5486659ae1aa7e23394b8739fdf3a92a3431d647f565409" }
+".github/workflows/splice.yml" = { class = "owned", sha256 = "c5a7b6b27d77d450cd6afa7c933368f13751c2915b26ad1fe9bf2785f85b2d05" }
+".github/workflows/system-check.yml" = { class = "owned", sha256 = "68285f027f798f2195445ba6a26b0b1c5999cb34567baeae108eb594ab7a4ff2" }
+".gitignore" = { class = "owned", sha256 = "f9aa75cea36ae5f9ee24dc8c0522c903a8e314502f5bc6b9b84257c9170f0496" }
+".node-version" = { class = "owned", sha256 = "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53" }
+"CLAUDE.md" = { class = "owned", sha256 = "89397359f438ce29c8228abd7a28f5b830c232d35f36de86064b8dafbba75bb9" }
+"apps/api/AGENTS.md" = { class = "owned", sha256 = "d0880ae1f713b17481ea0875d18183be5c42a748f4d37944420efa31b357f193" }
+"apps/api/package.json" = { class = "shared", sha256 = "7ecc4c33725d7bc9c1d3414136b72e57ada9eb54392ecedeb650e52dd11da664" }
+"apps/api/src/hull/logging.test.ts" = { class = "owned", sha256 = "2e9ddc704d33ebc2ac443784bada79ef2337a02e096ae40b9ab73ffc349e8110" }
+"apps/api/src/hull/logging.ts" = { class = "owned", sha256 = "daae408bc0cce0391c85e622df01a955d1829ee78c5e081a8edcc13a039a0783" }
+"apps/api/src/hull/sentry.ts" = { class = "owned", sha256 = "1d02ac2d35827173ae11409abeb0ce7f376ab20fe0807d90ded36f4be5ea9941" }
+"apps/api/tsconfig.json" = { class = "owned", sha256 = "e93bc391ccd1a4d80916e9bde5268b4263d1f1728001742824b533409c4c0db5" }
+"apps/api/wrangler.jsonc" = { class = "shared", sha256 = "3885ba29d3bbd44cdf7fac441e2169b32968b4874f133a555af7d6c46fcd9053" }
+"apps/web/AGENTS.md" = { class = "owned", sha256 = "a25bd069eaf994bfc891d1e6ba54587eed345e3fa2d3b05c718f2a506354d915" }
+"apps/web/package.json" = { class = "shared", sha256 = "cc679284c4d2e7f20934fc30f8c724c75772ba745fc797ee9ef6016e6f470a7e" }
+"apps/web/tsconfig.json" = { class = "owned", sha256 = "86a4e0ef3de16b0a904ab3e35f1a50d06782df7db7283ef2bcfc04f5134f9c91" }
+"apps/web/vite.config.ts" = { class = "owned", sha256 = "6466238624d7d748c312a725b09a838d86e8adeee834e72d1fbb85486ee5972d" }
+"apps/web/wrangler.jsonc" = { class = "shared", sha256 = "94c24ba86a2cb89ba83f4f484431fd390b8c176c47654a33e49571b146fbec63" }
+"docs/agents/guard.md" = { class = "owned", sha256 = "6d6b82ed0754c91cc12aa5bd3f0cc83011e1d5d3a27fae76c037faada34b8389" }
+"package.json" = { class = "shared", sha256 = "7ca627f074849dacf14ae472818163dbc3944ffa25b747c3814f323a4f61028c" }
+"packages/shared/package.json" = { class = "shared", sha256 = "3e1af0f104736e8d352ffafcec853ffbd9f42f8bb15799214605a17b8e37288d" }
+"packages/shared/tsconfig.json" = { class = "owned", sha256 = "faf2e677ac5683429b630f946a125c46c3d6fe37afc009d8c77bfdaecac898f1" }
+"packages/shared/vite.config.ts" = { class = "owned", sha256 = "c04f235b0727c69896dee3e80da2ef74112ab62762ff7f936448d042960b2fbd" }
+"pnpm-workspace.yaml" = { class = "shared", sha256 = "90f499ae540bfba30b1b538b40619406a43761dedd5f93738fa8cd108556ad8b" }
+"renovate.json" = { class = "owned", sha256 = "5d92dd6f2155b65e10493f07d0b051ff729a09b1fba71c2c3ddc6fb190d0b848" }
+"scripts/agents-index.mjs" = { class = "owned", sha256 = "5349e3bf671a1120b1d78c07397ccbe9730291e8bf9f6d1a1fb04153a0785f9b" }
+"scripts/deny.mjs" = { class = "owned", sha256 = "5a028cd6f15632e70ac5ab11301bdfbe2d784e091144c8db334222e7c3c467b5" }
+"scripts/licenses.mjs" = { class = "owned", sha256 = "96b93e327e0ef44a9c65511d8e4c5efcb20dcb9df1c7ce21cb9e04b9382c3940" }
+"scripts/ready.mjs" = { class = "owned", sha256 = "3a1c8d61efc5770f500d2bfe571497a5071f97b2665a41639f20a47c384c6701" }
+"tsconfig.base.json" = { class = "owned", sha256 = "7c0aa3fb310bd4981b318971140b3d228e063c5308a23dcd51b3b0fe3cc0edc8" }
+"turbo.json" = { class = "shared", sha256 = "fb3ec69d79a51fb4ccdc8efd732bcc05eaaf3bbb0c9563a3de72908bb090ec1c" }
+"vite.config.ts" = { class = "owned", sha256 = "df3045bb90b9f206e344b2a48adb426c2e8743ac3104bace4ed533914b347df2" }
