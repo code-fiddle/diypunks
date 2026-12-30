@@ -1,0 +1,338 @@
+@layer vendor, cascivo.reset, cascivo.base, cascivo.tokens, cascivo.component, cascivo.platform, cascivo.theme, cascivo.blocks, cascivo.diypunks, cascivo.override;
+
+@font-face {
+  font-family: "Cascivo Sans";
+  src: url("/fonts/cascivo-sans-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer cascivo.diypunks {
+  /* The punks are black outlines on hard pixels: square corners, black for what you can press. */
+  [data-theme="light"] {
+    --cascivo-font-sans: "Cascivo Sans", system-ui, sans-serif;
+    --cascivo-color-bg: #ffffff;
+    --cascivo-color-text: #111111;
+    --cascivo-color-primary: #111111;
+    --cascivo-color-primary-hover: #333333;
+    --cascivo-color-primary-active: #000000;
+    --cascivo-color-primary-content: #ffffff;
+    --cascivo-color-primary-fg: #ffffff;
+    --cascivo-color-accent: #111111;
+    --cascivo-color-focus-ring: #1f5fae;
+    --cascivo-radius-base: 0;
+    --cascivo-radius-button: 0;
+    --cascivo-radius-card: 0;
+    --cascivo-radius-component: 0;
+    --cascivo-radius-control: 0;
+    --cascivo-radius-field: 0;
+    --cascivo-radius-input: 0;
+    --cascivo-radius-item: 0;
+    --cascivo-radius-modal: 0;
+    --cascivo-radius-overlay: 0;
+    --cascivo-radius-surface: 0;
+  }
+
+  body {
+    margin: 0;
+    background: var(--cascivo-color-bg);
+    color: var(--cascivo-color-text);
+    font-family: var(--cascivo-font-sans);
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-block-size: 100dvh;
+  }
+
+  .stage-side {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+
+    & h1 {
+      position: absolute;
+      inset-block-start: 32px;
+      inset-inline-start: 32px;
+      margin: 0;
+      padding: 12px;
+      background: #000000;
+      color: #ffffff;
+      line-height: 0;
+    }
+  }
+
+  .wordmark {
+    inline-size: 222px;
+  }
+
+  .stage {
+    position: relative;
+    block-size: 100%;
+    overflow: hidden;
+
+    & canvas {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      image-rendering: pixelated;
+    }
+  }
+
+  /* Corner marks: what is inside becomes the image. */
+  .stage-frame {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    aspect-ratio: 1;
+    --mark: linear-gradient(currentColor 0 0);
+    background:
+      var(--mark) 0 0 / 24px 2px,
+      var(--mark) 0 0 / 2px 24px,
+      var(--mark) 100% 0 / 24px 2px,
+      var(--mark) 100% 0 / 2px 24px;
+    background-repeat: no-repeat;
+  }
+
+  .bench {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px 32px 0;
+  }
+
+  .describe {
+    display: grid;
+    gap: 12px;
+  }
+
+  .describe-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 44px;
+
+    & > button {
+      flex: none;
+    }
+  }
+
+  .describe-said {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .parts {
+    flex: 1;
+
+    & [role="tablist"] {
+      flex-wrap: wrap;
+    }
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 16px 12px;
+    margin: 0;
+    padding: 20px 0 32px;
+    list-style: none;
+  }
+
+  .tile {
+    display: grid;
+    gap: 6px;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: start;
+    cursor: pointer;
+
+    & .sprite {
+      inline-size: 100%;
+    }
+
+    &:hover .sprite {
+      outline: 2px solid var(--cascivo-color-border-strong);
+      outline-offset: 2px;
+    }
+
+    &[aria-pressed="true"] {
+      font-weight: 700;
+
+      & .sprite {
+        outline: 3px solid #000000;
+        outline-offset: 2px;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--cascivo-color-focus-ring);
+      outline-offset: 6px;
+    }
+  }
+
+  .sprite {
+    display: block;
+    aspect-ratio: 1;
+    image-rendering: pixelated;
+  }
+
+  .colors {
+    display: grid;
+    gap: 8px;
+    margin-block-start: 16px;
+
+    & h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .swatch {
+    inline-size: 44px;
+    block-size: 44px;
+    border: 2px solid #000000;
+    background:
+      linear-gradient(var(--swatch) 0 0),
+      repeating-conic-gradient(#cccccc 0 25%, #ffffff 0 50%) 0 0 / 12px 12px;
+    cursor: pointer;
+
+    &[aria-expanded="true"] {
+      box-shadow:
+        0 0 0 2px #ffffff,
+        0 0 0 4px #000000;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--cascivo-color-focus-ring);
+      outline-offset: 4px;
+    }
+  }
+
+  .actions {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-inline: -32px;
+    padding: 16px 32px;
+    border-block-start: 2px solid #000000;
+    background: var(--cascivo-color-bg);
+  }
+
+  .mint-button {
+    margin-inline-start: auto;
+    min-inline-size: 112px;
+  }
+
+  .mint {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+
+    & > .sprite {
+      inline-size: 168px;
+    }
+  }
+
+  .mint-side {
+    display: grid;
+    gap: 12px;
+
+    & p {
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  @media (width < 860px) {
+    .studio {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage-side {
+      z-index: 1;
+      block-size: 40dvh;
+
+      & h1 {
+        inset-block-start: 12px;
+        inset-inline-start: 12px;
+        padding: 8px;
+      }
+    }
+
+    .wordmark {
+      inline-size: 111px;
+    }
+
+    .bench {
+      gap: 24px;
+      padding: 16px 16px 0;
+    }
+
+    .actions {
+      gap: 0;
+      margin-inline: -16px;
+      padding: 8px;
+    }
+
+    .actions > button {
+      flex: 1 1 auto;
+      padding-inline: 6px;
+    }
+
+    .mint-button {
+      min-inline-size: 72px;
+      margin-inline-start: 6px;
+    }
+
+    .parts [role="tablist"] {
+      flex-wrap: nowrap;
+    }
+
+    .mint {
+      grid-template-columns: minmax(0, 1fr);
+
+      & > .sprite {
+        inline-size: 128px;
+      }
+    }
+  }
+}
+
+@layer cascivo.override {
+  /* cascivo 1.15.1 sets the hue with an inline `background`, which also resets the gradients of its
+     own stylesheet. Remove this once the component sets `background-color`. */
+  .cv-color-picker-area {
+    background-image:
+      linear-gradient(transparent, #000000), linear-gradient(to right, #ffffff, transparent) !important;
+  }
+}

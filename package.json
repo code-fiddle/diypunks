@@ -1,16 +1,22 @@
 {
   "name": "diypunks",
-  "license": "MIT",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "codegen": "graph codegen",
-    "build": "graph build",
-    "deploy": "graph deploy --node https://api.thegraph.com/deploy/ urbanisierung/diypunks",
-    "create-local": "graph create --node http://localhost:8020/ urbanisierung/diypunks",
-    "remove-local": "graph remove --node http://localhost:8020/ urbanisierung/diypunks",
-    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 urbanisierung/diypunks"
+    "ci": "turbo run lint format:check typecheck test build --affected",
+    "check": "turbo run lint format:check typecheck test",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "vp fmt",
+    "agents:index": "node scripts/agents-index.mjs",
+    "format:check": "vp fmt --check package.json turbo.json tsconfig.base.json vite.config.ts pnpm-workspace.yaml renovate.json CLAUDE.md AGENTS.md README.md .claude .github scripts docs",
+    "typecheck": "turbo run typecheck"
   },
-  "dependencies": {
-    "@graphprotocol/graph-cli": "0.29.0",
-    "@graphprotocol/graph-ts": "0.26.0"
-  }
+  "devDependencies": {
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@12.30.1"
 }
